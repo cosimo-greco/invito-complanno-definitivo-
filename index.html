@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; font-family: 'Helvetica Neue', sans-serif; overflow: hidden; 
+                     background: linear-gradient(45deg, #0f2027, #2c5364, #203a43, #00d2ff, #3b82f6); 
+                     background-size: 500% 500%; animation: gradientBG 3s ease infinite; color: white; }
+        
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        
+        .container { height: 100vh; overflow-y: scroll; scroll-snap-type: y mandatory; }
+        .slide { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; scroll-snap-align: start; position: relative; padding: 20px; }
+        
+        #cover { position: fixed; top: 0; width: 100%; height: 100%; background: #0f2027; z-index: 100; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        
+        .deco-img { width: 120px; height: 120px; margin-bottom: 25px; animation: float 3s infinite ease-in-out; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        
+        h1 { font-size: 4.5rem; margin: 15px 0; }
+        p { font-size: 2.2rem; font-weight: bold; }
+        
+        .arrow { font-size: 60px; cursor: pointer; animation: bounce 1.5s infinite; margin-top: 40px; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-20px);} }
+        
+        .balloon-pop { position: absolute; font-size: 50px; pointer-events: none; animation: popOut 2s forwards; }
+        @keyframes popOut { 0% { transform: scale(0); opacity: 0; } 50% { transform: scale(2); opacity: 1; } 100% { transform: scale(0); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="cover" onclick="startParty()">
+        <h1>Compleanno Cosimo 🎂</h1>
+        <p>Tocca per aprire</p>
+    </div>
+
+    <div class="container" id="container">
+        <!-- Slide 1: Data -->
+        <div class="slide">
+            <h1>3 Luglio</h1>
+            <p>Il grande giorno. 🥂</p>
+            <div class="arrow" onclick="nextSlide(1)">⬇️</div>
+        </div>
+
+        <!-- Slide 2: Location -->
+        <div class="slide">
+            <img src="https://cdn-icons-png.flaticon.com/512/2776/2776067.png" class="deco-img">
+            <h1>Gallipoli Brass</h1>
+            <p>Ore 20:00. Non mancare. 🔥</p>
+            <div class="arrow" onclick="nextSlide(2)">⬇️</div>
+        </div>
+
+        <!-- Slide 3: Conferma -->
+        <div class="slide">
+            <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png" class="deco-img">
+            <h1>Conferma</h1>
+            <p>Fammi sapere entro il 27 giugno. 🤙</p>
+        </div>
+    </div>
+
+    <script>
+        function startParty() {
+            document.getElementById('cover').style.display = 'none';
+            for(let i=0; i<80; i++) {
+                let b = document.createElement('div');
+                b.className = 'balloon-pop';
+                b.innerHTML = '🎉';
+                b.style.left = Math.random()*90 + 'vw';
+                b.style.top = Math.random()*90 + 'vh';
+                document.body.appendChild(b);
+            }
+        }
+        function nextSlide(index) {
+            document.querySelectorAll('.slide')[index].scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
